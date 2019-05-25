@@ -1,0 +1,30 @@
+build:
+  image: docker:latest
+  stage: build
+  services:
+    - docker:dind
+  script:
+    - export export DOCKER_HOST=$DOCKER_PORT
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME .
+    - docker login -u gitlab-ci-token -p $CI_BUILD_TOKEN registry.gitlab.com
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME
+
+deploy:
+  only:
+    - master
+  image: gitlab/dind:latest
+  stage: deploy
+  before_script:
+    - apt-get update -qq
+    - apt-get install -qq git
+    - 'which ssh-agent || ( apt-get install -qq openssh-client )'
+    - eval $(ssh-agent -s)
+    - ssh-add <(echo "$SSH_DEPLOY_PRIVATE_KEY")
+    - mkdir -p ~/.ssh
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+  script:
+    - docker login -u gitlab-ci-token -p $CI_BUILD_TOKEN registry.gitlab.com
+    - ssh $SSH_DEPLOY_USERNAME@$SSH_DEPLOY_URL "mkdir -p $SSH_DEPLOY_FOLDER/scripts"
+    - scp run.sh $SSH_DEPLOY_USERNAME@$SSH_DEPLOY_URL:$SSH_DEPLOY_FOLDER/scripts
+    - ssh $SSH_DEPLOY_USERNAME@$SSH_DEPLOY_URL "chmod +x $SSH_DEPLOY_FOLDER/run.sh"
+    - ssh $SSH_DEPLOY_USERNAME@$SSH_DEPLOY_URL "$SSH_DEPLOY_FOLDER/run.sh"

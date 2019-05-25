@@ -9,7 +9,7 @@ import (
 
 func main() {
 	updateUrl := getEnv("UPDATE_URL", "")
-	ipFetchUrl := getEnv("IP_URL", "http://ifconfig.co")
+	ipFetchUrl := getEnv("IP_FETCH_URL", "http://ifconfig.co")
 	interval := getEnv("INTERVAL", "5m")
 	duration, _ := time.ParseDuration(interval)
 	fmt.Println("Update URL: ", updateUrl)
