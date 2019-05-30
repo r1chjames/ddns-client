@@ -13,17 +13,18 @@ func main() {
 	ipFetchUrl := getEnv("IP_FETCH_URL", "http://ifconfig.co")
 	interval := getEnv("INTERVAL", "5m")
 	recordSetName := getEnv("RECORD_SET_NAME", "")
+	apiKey := getEnv("API_KEY", "")
 	duration, _ := time.ParseDuration(interval)
 	fmt.Println("Update URL: ", updateUrl)
 
-	execute(updateUrl, ipFetchUrl, duration, recordSetName)
+	execute(updateUrl, ipFetchUrl, duration, recordSetName, apiKey)
 }
 
-func execute(updateUrl string, ipFetchUrl string, interval time.Duration, recordSetName string) {
+func execute(updateUrl string, ipFetchUrl string, interval time.Duration, recordSetName string, apiKey string) {
 	doEvery(interval, func() {
 		currentIp := rest.GetIpAddress(ipFetchUrl)
 		fmt.Println("Current IP:", currentIp)
-		rest.SendPostMessage(updateUrl, rest.UpdateMessage{RecordSetIp: currentIp, RecordSetName: recordSetName})
+		rest.SendPostMessage(updateUrl, apiKey, rest.UpdateMessage{RecordSetIp: currentIp, RecordSetName: recordSetName})
 	})
 }
 
