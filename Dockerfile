@@ -6,4 +6,4 @@ COPY . .
 RUN make build
 
 # Run the executable
-CMD ["go run main.go"]
+CMD ["/go/bin/go"]
