@@ -8,7 +8,7 @@ import (
 	"net/http"
 )
 
-func SendPostMessage(url string, postBody UpdateMessage) {
+func SendPostMessage(url string, apiKey string, postBody UpdateMessage) {
 
 	var jsonStr, _ = json.Marshal(postBody)
 	fmt.Println(string(jsonStr))
