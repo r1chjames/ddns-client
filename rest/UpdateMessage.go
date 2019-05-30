@@ -1,6 +1,6 @@
 package rest
 
 type UpdateMessage struct {
-	RecordSetIp   string `json:"RecordSetIp"`
-	RecordSetName string `json:"RecordSetName"`
+	RecordSetIp   string `json:"recordSetIp"`
+	RecordSetName string `json:"recordSetName"`
 }
