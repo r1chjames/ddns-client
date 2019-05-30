@@ -1,10 +1,11 @@
 package main
 
 import (
-	"ddns/rest"
 	"fmt"
 	"os"
 	"time"
+
+	"gitlab.com/r1chjames/ddns-client/rest"
 )
 
 func main() {
@@ -21,7 +22,7 @@ func execute(updateUrl string, ipFetchUrl string, interval time.Duration) {
 	doEvery(interval, func() {
 		currentIp := rest.GetIpAddress(ipFetchUrl)
 		fmt.Println("Current IP:", currentIp)
-		rest.SendPostMessage(updateUrl, rest.UpdateMessage{Ip: currentIp})
+		rest.SendPostMessage(updateUrl, rest.UpdateMessage{RecordSetIp: currentIp})
 	})
 }
 
