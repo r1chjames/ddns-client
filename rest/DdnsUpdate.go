@@ -13,7 +13,6 @@ func SendPostMessage(url string, apiKey string, postBody UpdateMessage) {
 	var jsonStr, _ = json.Marshal(postBody)
 	fmt.Println(string(jsonStr))
 	req, err := http.NewRequest("POST", url, bytes.NewBuffer(jsonStr))
-	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("x-api-key", apiKey)
 
 	client := &http.Client{}
