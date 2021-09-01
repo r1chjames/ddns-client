@@ -2,15 +2,14 @@ package main
 
 import (
 	"fmt"
+	"gitlab.com/r1chjames/ddns-client/rest"
 	"os"
 	"time"
-
-	"gitlab.com/r1chjames/ddns-client/rest"
 )
 
 func main() {
 	updateUrl := getEnv("UPDATE_URL", "")
-	ipFetchUrl := getEnv("IP_FETCH_URL", "http://ifconfig.co")
+	ipFetchUrl := getEnv("IP_FETCH_URL", "https://ifconfig.co")
 	interval := getEnv("INTERVAL", "5m")
 	recordSetName := getEnv("RECORD_SET_NAME", "")
 	apiKey := getEnv("API_KEY", "")

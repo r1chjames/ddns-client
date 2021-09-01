@@ -1,6 +1,8 @@
-FROM golang:1.11
+FROM golang:1.17-alpine
 
 LABEL maintainer="Richard James<richjames11@gmail.com>"
+
+RUN apk add make git
 
 COPY . .
 RUN make build
