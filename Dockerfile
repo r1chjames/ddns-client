@@ -8,4 +8,4 @@ COPY . .
 RUN make build
 
 # Run the executable
-CMD ["/go/bin/go"]
+CMD ["/go/bin/ddns-client"]
